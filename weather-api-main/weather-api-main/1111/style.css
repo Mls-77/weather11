@@ -1,0 +1,91 @@
+:root { --bg: #e9eff6; --ink: #13273d; --muted: #5b6b7d; --card: #ffffff; --accent: #2a62d9; --line: #d3dce7; --tint: #e9eff6; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #101a26; --ink: #e8eef6; --muted: #93a3b6; --card: #182636; --accent: #6b9bff; --line: #2a3a4d; --tint: #101a26; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; padding: 32px 16px 56px;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  background: var(--tint); color: var(--ink); transition: background .4s;
+}
+body.sunny { --tint: #fbeccb; } body.rainy { --tint: #cfd9e4; } body.snowy { --tint: #e6edf5; } body.stormy { --tint: #b9c2d3; }
+@media (prefers-color-scheme: dark) {
+  body.sunny { --tint: #2a2416; } body.rainy { --tint: #141f2c; } body.snowy { --tint: #1b2736; } body.stormy { --tint: #10151f; }
+}
+main { max-width: 600px; margin: 0 auto; }
+h1 { font-size: 1.1rem; margin: 0 0 16px; }
+h2 { font-size: 1rem; margin: 0 0 10px; }
+form { display: flex; gap: 8px; }
+input[type="text"] { flex: 1; min-width: 0; padding: 12px 14px; font-size: 1rem; border: 2px solid transparent; border-radius: 10px; background: var(--card); color: var(--ink); }
+input:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button { padding: 12px 18px; font-size: 1rem; font-weight: 700; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
+button.alt { background: var(--card); color: var(--ink); border: 2px solid var(--line); padding: 9px 14px; font-size: .95rem; }
+.tools { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+#map { height: 300px; margin-top: 12px; border-radius: 12px; overflow: hidden; border: 2px solid var(--line); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.chips button { padding: 6px 12px; font-size: .9rem; border-radius: 999px; background: var(--card); color: var(--ink); border: 1px solid var(--line); font-weight: 600; }
+#status { min-height: 1.4em; margin: 12px 2px; color: var(--muted); }
+.photo { width: 100%; height: 190px; object-fit: cover; border-radius: 14px; display: block; margin-bottom: 14px; }
+.title-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.city { font-size: 1.3rem; font-weight: 700; }
+.fav { display: flex; align-items: center; gap: 6px; font-size: .95rem; cursor: pointer; }
+.fav input { width: 18px; height: 18px; accent-color: var(--accent); }
+.temp { font-size: 6rem; line-height: 1; font-weight: 700; letter-spacing: -3px; margin: 6px 0; }
+.cond { font-size: 1.2rem; }
+.facts { display: flex; gap: 24px; margin-top: 14px; color: var(--muted); flex-wrap: wrap; }
+.facts b { color: var(--ink); }
+.tips, .compare { background: var(--card); border-radius: 12px; padding: 16px; margin-top: 22px; }
+.tips ul { margin: 0; padding-left: 20px; line-height: 1.6; }
+.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px; margin-top: 22px; }
+.day { background: var(--card); border-radius: 12px; padding: 12px; text-align: center; }
+.day .d { font-weight: 700; }
+.day .c { font-size: .8rem; color: var(--muted); min-height: 2.4em; margin: 4px 0; }
+.day .t span { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+.verdict { margin-top: 12px; font-weight: 700; }
+[hidden] { display: none !important; }
+
+/* Светлая тема */
+:root {
+  --bg-color: #ffffff;
+  --card-bg: #f3f4f6;      /* Светлый фон для карточек */
+  --text-color: #1a1a1a;   /* Тёмный текст */
+  --btn-bg: #2563eb;
+  --btn-text: #ffffff;
+}
+
+/* Тёмная тема */
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --card-bg: #1e293b;      /* Тёмный фон для карточек */
+  --text-color: #f3f4f6;   /* Светлый текст */
+  --btn-bg: #3b82f6;
+  --btn-text: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Примените эти переменные к вашим карточкам погоды (замените .weather-card на ваш класс) */
+.weather-card {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button#theme-toggle {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+}

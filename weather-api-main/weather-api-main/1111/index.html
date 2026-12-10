@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather App</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Weather</h1>
+ 
+  <form id="form">
+    <input id="city" type="text" placeholder="Enter a city, e.g. Bishkek" aria-label="City" required>
+    <button type="submit">Search</button>
+  </form>
+  <div class="tools">
+    <button type="button" class="alt" id="locate">My location</button>
+    <button type="button" class="alt" id="mapToggle" aria-expanded="false">Pick on map</button>
+  </div>
+  <div id="map" hidden></div>
+
+  <div id="favs" class="chips" aria-label="Favorite cities"></div>
+  <div id="status" role="status"></div>
+
+  <section id="now" hidden>
+    <img id="photo" class="photo" alt="" hidden>
+    <div class="title-row">
+      <div class="city" id="place"></div>
+      <label class="fav"><input type="checkbox" id="favBox"> Add to favorites</label>
+    </div>
+    <div class="temp" id="temp"></div>
+    <div class="cond" id="cond"></div>
+    <div class="facts">
+      <span>Feels like <b id="feels"></b></span>
+      <span>Humidity <b id="hum"></b></span>
+      <span>Wind <b id="wind"></b></span>
+    </div>
+
+    <div class="tips">
+      <h2>What to wear today</h2>
+      <ul id="tipList"></ul>
+    </div>
+
+    <div class="days" id="days"></div>
+
+    <div class="compare">
+      <h2>Compare with another city</h2>
+      <form id="cmpForm">
+        <input id="cmpCity" type="text" placeholder="Second city, e.g. Almaty" aria-label="Second city" required>
+        <button type="submit">Compare</button>
+      </form>
+      <div id="cmpResult"></div>
+    </div>
+  </section>
+</main>
+<div class="container">
+    <h1>Привет, мир!</h1>
+    <p>Нажмите на кнопку ниже, чтобы переключить светлую и тёмную тему.</p>
+    <button id="theme-toggle">Сменить тему</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
